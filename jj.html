@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>来自好弟弟的亲切问候</title>
+<style>
+  * { box-sizing: border-box; margin:0; padding:0; }
+  body {
+    min-height: 100vh; display: flex;
+    align-items: center; justify-content: center;
+    background: #2b2b2b; font-family: "Microsoft YaHei", Arial, sans-serif;
+    user-select: none;
+  }
+  .window {
+    width: 400px; max-width: 90vw; height: 300px;
+    background: #f0f0f0; border: 1px solid #888; border-radius: 8px;
+    overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.5);
+    display: flex; flex-direction: column;
+  }
+  .titlebar {
+    height: 36px; flex: none; background: #3a6ea5; color: #fff;
+    display: flex; align-items: center; padding-left: 12px; font-size: 14px;
+  }
+  .btn-close {
+    margin-left: auto; width: 44px; height: 36px; border: none;
+    background: transparent; color: #fff; font-size: 16px; cursor: pointer;
+  }
+  .btn-close:hover { background: #e81123; }
+  .content {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+  }
+  .shake { animation: shake .3s linear; }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 50%, 90% { transform: translateX(-15px); }
+    30%, 70% { transform: translateX(15px); }
+  }
+  /* 自定义弹窗遮罩 */
+  .mask {
+    position: fixed; inset:0; background:rgba(0,0,0,0.4);
+    display:flex; align-items:center; justify-content:center; z-index:999;
+  }
+  .dialog {
+    background:white; padding:24px 30px; border-radius:10px;
+    font-size:18px; text-align:center;
+  }
+  .dialog button {
+    margin-top:16px; padding:6px 16px; font-size:16px;
+  }
+  .hide { display:none; }
+</style>
+</head>
+<body>
+
+<div class="window" id="mainWin">
+  <div class="titlebar">
+    来自好弟弟的亲切问候
+    <button class="btn-close" id="btnClose">✕</button>
+  </div>
+  <div class="content">借我五十块😘</div>
+</div>
+
+<!-- 自定义弹窗 -->
+<div class="mask hide" id="mask">
+  <div class="dialog">
+    <div id="msgText"></div>
+    <br>
+    <button id="okBtn">确定</button>
+  </div>
+</div>
+
+<script>
+  const win = document.getElementById('mainWin');
+  const btnClose = document.getElementById('btnClose');
+  const mask = document.getElementById('mask');
+  const msgText = document.getElementById('msgText');
+  const okBtn = document.getElementById('okBtn');
+  const MSGS = ["求你了姐姐😭", "真要这么狠心吗🙁", "求求你了", "好吧再见😭"];
+
+  let n = 0;
+  let busy = false;
+
+  function showDialog(text){
+    msgText.innerText = text;
+    mask.classList.remove('hide');
+  }
+  function hideDialog(){
+    mask.classList.add('hide');
+  }
+  okBtn.onclick = () => {
+    hideDialog();
+    n++;
+    if(n >= MSGS.length){
+      win.remove();
+    }else{
+      busy = false;
+    }
+  };
+
+  btnClose.addEventListener('click', () => {
+    if (busy) return;
+    busy = true;
+
+    win.classList.remove('shake');
+    void win.offsetWidth;
+    win.classList.add('shake');
+
+    setTimeout(() => {
+      win.classList.remove('shake');
+      showDialog(MSGS[n]);
+    }, 300);
+  });
+</script>
+</body>
+</html>
