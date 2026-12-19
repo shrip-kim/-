@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中毒提示</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{overflow:hidden;width:100vw;height:100vh;background:#000;font-family:"微软雅黑","Microsoft YaHei",sans-serif}
+.popup{position:fixed;width:150px;height:60px;display:flex;align-items:center;justify-content:center;border-radius:6px;font-size:16px;font-weight:bold;color:#fff;background:#8b0000;box-shadow:0 0 18px rgba(255,0,0,.8);user-select:none;z-index:9999}
+</style>
+</head>
+<body>
+<script>
+const text='你中毒了！';
+let popups=[];
+
+function createPopup(x,y){
+  const el=document.createElement('div');
+  el.className='popup';
+  el.style.left=x+'px';
+  el.style.top=y+'px';
+  el.textContent=text;
+  document.body.appendChild(el);
+  popups.push(el);
+  return el;
+}
+
+function sleep(ms){return new Promise(r=>setTimeout(r,ms))}
+
+async function play(){
+  const w=window.innerWidth,h=window.innerHeight;
+  const count=Math.floor(w/150)*Math.floor(h/40)+50;
+
+  for(let i=0;i<count;i++){
+    const x=Math.floor(Math.random()*(w-150));
+    const y=Math.floor(Math.random()*(h-60));
+    createPopup(x,y);
+    await sleep(5);
+  }
+
+  await sleep(30000);
+
+  const interval=popups.length>0?1000/popups.length:0;
+  for(const el of popups){
+    el.remove();
+    await sleep(interval);
+  }
+
+  popups=[];
+}
+
+play();
+</script>
+</body>
+</html>
