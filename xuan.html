@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>对不起轩轩</title>
+<style>
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: sans-serif;
+    text-align: center;
+    background: #fff0f5;
+}
+h2 {
+    color: #d63384;
+    font-size: 24px;
+}
+#box {
+    width: 100%;
+}
+p {
+    margin: 8px 0;
+    color: #d63384;
+    font-size: 18px !important;
+    line-height: 1.5;
+}
+</style>
+</head>
+<body>
+<h2>对不起，轩轩</h2>
+<div id="box"></div>
+
+<script>
+const box = document.getElementById("box");
+let i = 1;
+
+function show() {
+    if (i > 100) return;
+
+    const p = document.createElement("p");
+    p.innerText = `第${i}次：对不起，轩轩`;
+    box.appendChild(p);
+
+    i++;
+    setTimeout(show, 100);
+}
+
+show();
+</script>
+</body>
+</html>
