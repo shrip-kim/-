@@ -2,20 +2,31 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>对不起轩轩</title>
 <style>
+* {
+    box-sizing: border-box;
+}
 body {
+    margin: 0;
+    padding: 20px;
     font-family: sans-serif;
     text-align: center;
-    padding: 30px;
     background: #fff0f5;
 }
 h2 {
     color: #d63384;
+    font-size: 24px;
+}
+#box {
+    width: 100%;
 }
 p {
+    margin: 8px 0;
     color: #d63384;
-    font-size: 18px;
+    font-size: 18px !important;
+    line-height: 1.5;
 }
 </style>
 </head>
@@ -35,7 +46,7 @@ function show() {
     box.appendChild(p);
 
     i++;
-    setTimeout(show, 100);
+    setTimeout(show, 300);
 }
 
 show();
